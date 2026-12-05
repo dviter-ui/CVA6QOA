@@ -1,1 +1,14 @@
-hello
+Custom instruction used by the coprocessor : 
+
+QOA.init -> set the base value for the lms
+format : 0000000|00000|00000|111|00000|1111011|
+QOA.push -> push 4 samples into the encoder 
+format : 0000001|rs2|rs1|111|00000|1111011|
+QOA.pop.hi -> pop the 32 msb from the encoder
+format : 0000010|00000|00000|111|rd|1111011|
+QOA.pop.lo -> pop the 32 lsb from the encoder
+format : 0000011|00000|00000|111|rd|1111011|
+QOA.get.lms -> return the lms values
+format : 0000100|00000|00000|111|rd|1111011|
+
+
